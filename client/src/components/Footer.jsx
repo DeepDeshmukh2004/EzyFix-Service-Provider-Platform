@@ -161,9 +161,9 @@ export default function Footer() {
                       <div className="notification-icon">
                         <i className="flaticon-phone-call"></i>
                       </div>
-                      <Link to="/">+1 (514) 312-5678</Link>
+                      <Link to="/">+91 8767505398</Link>
                       <span>
-                      <Link to="/">+1 (514) 312-5678</Link>
+                      <Link to="/">+91 8329919671</Link>
 
                       </span>
                     </div>
@@ -178,7 +178,7 @@ export default function Footer() {
                           data-cfemail="167e737a7a7956747f6e633875797b"
                         >
                      
-                          homeassist@gmail.com
+                          milindlanje125@gmail.com
                         </span>
                       </Link>
                       <span>
@@ -189,7 +189,7 @@ export default function Footer() {
                             data-cfemail="395b50414c4a4c4949564b4d795e54585055175a5654"
                           >
                          
-                            homeassisthelp@gmail.com
+                            milindlanje125@gmail.com
                           </span>
                         </Link>
                       </span>
@@ -198,7 +198,7 @@ export default function Footer() {
                       <div className="notification-icon">
                         <i className="flaticon-pin"></i>
                       </div>
-                      <p>28 Benin, South of Niger #, San Francisco, USA</p>
+                      <p>Dehu Phata Alandi, Pune</p>
                     </div>
                   </div>
                 </div>
@@ -221,7 +221,7 @@ export default function Footer() {
             <p>
               © Home-Assist is Proudly Owned by{" "}
               <Link to="/">
-                Karan
+                @KDM2
               </Link>
             </p>
           </div>

@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import axios from "axios";
 import { useState, useEffect, useContext } from "react";
 import { utilityFunctions } from "../../utils/module";
@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import BannerArea from "../commonpages/BannerArea";
 import { useNavigate } from "react-router-dom";
 import { Server_URL } from "../../utils/config";
+import Select from "react-select";
 
 export default function registerUser() {
   const {
@@ -16,11 +17,14 @@ export default function registerUser() {
     reset,
     setValue,
     setFocus,
+    control,
   } = useForm();
   const navigate = useNavigate();
   const [city, setCity] = useState([]);
   const [pincode, setPincode] = useState("");
   const [state, setState] = useState([]);
+  const [selectedState, setSelectedState] = useState(null);
+  const [selectedCity, setSelectedCity] = useState(null);
 
   async function onSubmit(data) {
     try {
@@ -74,13 +78,33 @@ export default function registerUser() {
       setCity(result);
     }
   }
-  function handleCityChange(e) {
-    const cityId = e.target.value;
-    console.log(cityId);
-    const selectedCity = city.find((city) => city._id === cityId);
-    if (selectedCity) {
-      setPincode(selectedCity.pincode);
-      setValue("pincode", selectedCity.pincode); // Set pincode in form
+  
+  function handleStateChange(selectedOption) {
+    setSelectedState(selectedOption);
+    setSelectedCity(null);
+    setPincode("");
+    setValue("stateId", selectedOption ? selectedOption.value : "");
+    setValue("cityId", "");
+    setValue("pincode", "");
+    if (selectedOption) {
+      readCity(selectedOption.value);
+    } else {
+      setCity([]);
+    }
+  }
+
+  function handleCityChange(selectedOption) {
+    setSelectedCity(selectedOption);
+    setValue("cityId", selectedOption ? selectedOption.value : "");
+    if (selectedOption) {
+      const cityData = city.find((c) => c._id === selectedOption.value);
+      if (cityData) {
+        setPincode(cityData.pincode);
+        setValue("pincode", cityData.pincode);
+      }
+    } else {
+      setPincode("");
+      setValue("pincode", "");
     }
   }
 
@@ -199,18 +223,32 @@ export default function registerUser() {
         {errors.stateId && (
           <p className="text-danger">{errors.stateId.message}</p>
         )}
-        <select
-          {...register("stateId", { required: "State is required" })}
-          onChange={(e) => readCity(e.target.value)}
-          className="form-control"
-        >
-          <option value="">Please Select State</option>
-          {state.map((x) => (
-            <option key={x._id} value={x._id}>
-              {x.stateName}
-            </option>
-          ))}
-        </select>
+        <Controller
+          name="stateId"
+          control={control}
+          rules={{ required: "State is required" }}
+          render={({ field }) => (
+            <Select
+              {...field}
+              options={state.map((x) => ({
+                value: x._id,
+                label: x.stateName,
+              }))}
+              value={selectedState}
+              onChange={handleStateChange}
+              placeholder="Please Select State"
+              isClearable
+              isSearchable
+              styles={{
+                control: (base) => ({
+                  ...base,
+                  minHeight: "50px",
+                  borderColor: errors.stateId ? "#dc3545" : "#ced4da",
+                }),
+              }}
+            />
+          )}
+        />
       </div>
     </div>
 
@@ -220,18 +258,33 @@ export default function registerUser() {
         {errors.cityId && (
           <p className="text-danger">{errors.cityId.message}</p>
         )}
-        <select
-          className="form-control"
-          {...register("cityId", { required: "City is required" })}
-          onChange={handleCityChange}
-        >
-          <option value="">Please Select City</option>
-          {city.map((x) => (
-            <option key={x._id} value={x._id}>
-              {x.cityName}
-            </option>
-          ))}
-        </select>
+        <Controller
+          name="cityId"
+          control={control}
+          rules={{ required: "City is required" }}
+          render={({ field }) => (
+            <Select
+              {...field}
+              options={city.map((x) => ({
+                value: x._id,
+                label: x.cityName,
+              }))}
+              value={selectedCity}
+              onChange={handleCityChange}
+              placeholder="Please Select City"
+              isClearable
+              isSearchable
+              isDisabled={!selectedState}
+              styles={{
+                control: (base) => ({
+                  ...base,
+                  minHeight: "50px",
+                  borderColor: errors.cityId ? "#dc3545" : "#ced4da",
+                }),
+              }}
+            />
+          )}
+        />
       </div>
     </div>
 

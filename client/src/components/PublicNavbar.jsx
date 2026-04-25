@@ -1,8 +1,8 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../pages/commonpages/AuthContext";
-import { showSuccessToast } from "../utils/toasthelper";
 import { utilityFunctions } from "../utils/module";
-import "../assets/css/publicnavbar.css"
+import "../assets/css/publicnavbar.css";
+
 export default function PublicNavbar() {
   const navigate = useNavigate();
 
@@ -10,7 +10,7 @@ export default function PublicNavbar() {
 
   async function logout() {
     utilityFunctions.removeCookie("userAuthToken");
-    navigate("/")
+    navigate("/");
     setIsAuthenticated(false);
   }
 
@@ -24,24 +24,20 @@ export default function PublicNavbar() {
                 <ul>
                   <li>
                     <i className="flaticon-phone-call"></i>
-                    <Link to="#">+1 (514) 312-5678</Link>
+                    {/* Click to call */}
+                    <a href="tel:8329919671">8329919671</a>
                   </li>
                   <li>
                     <i className="flaticon-email"></i>
-                    <Link to="#">
-                      <span
-                        className="__cf_email__"
-                        data-cfemail="19717c757576597b70616c377a7674"
-                      >
-                        {/* [email&#160;protected] */}
-                        homeassist@gmail.com
-                      </span>
-                    </Link>
+                    {/* Click to open mail */}
+                    <a href="mailto:milindlanje125@gmail.com">
+                      milindlanje125@gmail.com
+                    </a>
                   </li>
                   <li>
                     <i className="flaticon-pin"></i>
-                    {/* New York, United States, NY, 10005 */}
-                    India, Punjab, Amritsar
+                    {/* Location */}
+                    ALANDI , PUNE
                   </li>
                 </ul>
               </div>
@@ -50,7 +46,7 @@ export default function PublicNavbar() {
               <div className="single-header-right-list">
                 <ul>
                   <li>
-                    <a href="https://www.facebook.com/" target="_blank">
+                    <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">
                       <i className="flaticon-facebook"></i>
                     </a>
                   </li>
@@ -58,13 +54,14 @@ export default function PublicNavbar() {
                     <a
                       href="https://twitter.com/"
                       target="_blank"
+                      rel="noreferrer"
                       className="border-twitter"
                     >
                       <i className="flaticon-twitter"></i>
                     </a>
                   </li>
                   <li>
-                    <a href="https://www.youtube.com/" target="_blank">
+                    <a href="https://www.youtube.com/" target="_blank" rel="noreferrer">
                       <i className="flaticon-youtube"></i>
                     </a>
                   </li>
@@ -72,6 +69,7 @@ export default function PublicNavbar() {
                     <a
                       href="https://www.instagram.com/"
                       target="_blank"
+                      rel="noreferrer"
                       className="border-twitter"
                     >
                       <i className="flaticon-instagram"></i>
@@ -96,7 +94,6 @@ export default function PublicNavbar() {
             <div className="logo">
               <Link to="/">
                 <img
-                  // src="/assets/images/logo-one.png"
                   src="/HomeAssist7.png"
                   className="logo-light"
                   alt="images"
@@ -117,7 +114,6 @@ export default function PublicNavbar() {
               <Link to="/">
                 <img
                   src="/HomeAssist7.png"
-                  // src="/assets/images/logo-one.png"
                   className="logo-light"
                   alt="images"
                 />
@@ -134,75 +130,21 @@ export default function PublicNavbar() {
               >
                 <ul className="navbar-nav ms-auto">
                   <li className="nav-item ">
-                    {/* <a href="contact.html" className="nav-link">
-                      DashBoard
-                    </a> */}
                     <Link className="nav-link bg-border-top" to="/">
                       Home
                     </Link>
                   </li>
 
                   <li className="nav-item ">
-                    {/* <a href="contact.html" className="nav-link">
-                      DashBoard
-                    </a> */}
                     <Link className="nav-link bg-border-top" to="/aboutus">
                       About Us
                     </Link>
                   </li>
 
-
-                  {isAuthenticated ? null : <li className="nav-item nav-item-five">
-                    <a href="#" className="nav-link dropdown-toggle">
-                      Service Provider
-                      <i className="bx bx-chevron-down"></i>
-                    </a>
-
-                    <ul className="dropdown-menu">
-                      <li className="nav-item">
-                        <Link
-                          className="nav-link bg-border-top"
-                          to="/serviceprovider"
-                        >
-                          Create Account
-                        </Link>
-
-                        {/* <a
-                          href="about-style-one.html"
-                          className="nav-link bg-border-top"
-                        >
-                          About Style One
-                        </a> */}
-                      </li>
-                      <li className="nav-item">
-                        <Link
-                          className="nav-link bg-border-2"
-                          to="/serviceprovider/login"
-                        >
-                          Sign In
-                        </Link>
-
-                        {/* <a href="about-style-two.html" className="nav-link">
-                          About Style Two
-                        </a> */}
-                      </li>
-                      {/* <li className="nav-item">
-                        <a
-                          href="about-style-three.html"
-                          className="nav-link bg-border-2"
-                        >
-                          About Style Three
-                        </a>
-                      </li> */}
-                    </ul>
-                  </li> }
-
-                 
-
-                  {/* {isAuthenticated ? null : (
+                  {!isAuthenticated && (
                     <li className="nav-item nav-item-five">
                       <a href="#" className="nav-link dropdown-toggle">
-                        User
+                        Service Provider
                         <i className="bx bx-chevron-down"></i>
                       </a>
 
@@ -210,7 +152,7 @@ export default function PublicNavbar() {
                         <li className="nav-item">
                           <Link
                             className="nav-link bg-border-top"
-                            to="/user/registeruser"
+                            to="/serviceprovider"
                           >
                             Create Account
                           </Link>
@@ -218,177 +160,23 @@ export default function PublicNavbar() {
                         <li className="nav-item">
                           <Link
                             className="nav-link bg-border-2"
-                            to="/user-login"
+                            to="/serviceprovider/login"
                           >
                             Sign In
                           </Link>
                         </li>
                       </ul>
                     </li>
-                  )} */}
+                  )}
 
-                  {/* <li className="nav-item nav-item-five">
-                    <a href="#" className="nav-link dropdown-toggle">
-                      Portfolio
-                      <i className="bx bx-chevron-down"></i>
-                    </a>
-
-                    <ul className="dropdown-menu">
-                      <li className="nav-item">
-                        <a
-                          href="portfolio.html"
-                          className="nav-link bg-border-top"
-                        >
-                          Our Portfolio
-                        </a>
-                      </li>
-                      <li className="nav-item">
-                        <a
-                          href="portfolio-details.html"
-                          className="nav-link bg-border-2"
-                        >
-                          Portfolio Details
-                        </a>
-                      </li>
-                    </ul>
-                  </li> */}
-
-                  {/* <li className="nav-item nav-item-five">
-                    <a href="#" className="nav-link dropdown-toggle">
-                      Pages
-                      <i className="bx bx-chevron-down"></i>
-                    </a>
-
-                    <ul className="dropdown-menu">
-                      <li className="nav-item">
-                        <a href="team.html" className="nav-link bg-border-top">
-                          Team
-                        </a>
-                      </li>
-
-                      <li className="nav-item">
-                        <a href="faq.html" className="nav-link">
-                          FAQ
-                        </a>
-                      </li>
-
-                      <li className="nav-item">
-                        <a href="testimonials.html" className="nav-link">
-                          Testimonials
-                        </a>
-                      </li>
-
-                      <li className="nav-item">
-                        <a href="pricing.html" className="nav-link">
-                          Our Pricing
-                        </a>
-                      </li>
-
-                      <li className="nav-item">
-                        <a href="#" className="nav-link dropdown-toggle">
-                          User
-                          <i className="bx bx-chevron-down"></i>
-                        </a>
-
-                        <ul className="dropdown-menu">
-                          <li className="nav-item">
-                            <a
-                              href="my-account.html"
-                              className="nav-link bg-border-top"
-                            >
-                              My Account
-                            </a>
-                          </li>
-                          <li className="nav-item">
-                            <a href="login.html" className="nav-link">
-                              Login
-                            </a>
-                          </li>
-                          <li className="nav-item">
-                            <a href="register.html" className="nav-link">
-                              Register
-                            </a>
-                          </li>
-                          <li className="nav-item">
-                            <a
-                              href="forgot-password.html"
-                              className="nav-link bg-border-2"
-                            >
-                              Forgot Password
-                            </a>
-                          </li>
-                        </ul>
-                      </li>
-
-                      <li className="nav-item">
-                        <a href="terms-conditions.html" className="nav-link">
-                          Terms & Conditions
-                        </a>
-                      </li>
-                      <li className="nav-item">
-                        <a href="privacy-policy.html" className="nav-link">
-                          Privacy Policy
-                        </a>
-                      </li>
-                      <li className="nav-item">
-                        <a href="error.html" className="nav-link">
-                          Error
-                        </a>
-                      </li>
-                      <li className="nav-item">
-                        <a
-                          href="coming-soon.html"
-                          className="nav-link bg-border-2"
-                        >
-                          Coming Soon
-                        </a>
-                      </li>
-                    </ul>
-                  </li> */}
-
-                  {/* <li className="nav-item nav-item-five">
-                    <a href="#" className="nav-link dropdown-toggle">
-                      Blog
-                      <i className="bx bx-chevron-down"></i>
-                    </a>
-
-                    <ul className="dropdown-menu">
-                      <li className="nav-item">
-                        <a href="blog.html" className="nav-link bg-border-top">
-                          Blog
-                        </a>
-                      </li>
-                      <li className="nav-item">
-                        <a
-                          href="blog-details.html"
-                          className="nav-link bg-border-2"
-                        >
-                          Blog Details
-                        </a>
-                      </li>
-                    </ul>
-                  </li> */}
-
-                   <li className="nav-item ">
-                    {/* <a href="contact.html" className="nav-link">
-                      DashBoard
-                    </a> */}
+                  <li className="nav-item ">
                     <Link className="nav-link bg-border-top" to="/contactus">
                       Contact Us
                     </Link>
                   </li>
 
-                  {/* <li className="nav-item">
-                    <a href="contact.html" className="nav-link">
-                      Contact Us
-                    </a>
-                  </li> */}
-
-                  {isAuthenticated ? (
+                  {isAuthenticated && (
                     <li className="nav-item ">
-                      {/* <a href="contact.html" className="nav-link">
-                      DashBoard
-                    </a> */}
                       <Link
                         className="nav-link bg-border-top"
                         to="/user/myorder"
@@ -396,58 +184,43 @@ export default function PublicNavbar() {
                         My Order
                       </Link>
                     </li>
-                  ) : null}
+                  )}
 
+                  {isAuthenticated && (
+                    <>
+                      <li className="nav-item nav-item-five">
+                        <a href="#" className="nav-link dropdown-toggle">
+                          Settings
+                          <i className="bx bx-chevron-down"></i>
+                        </a>
 
-                  {isAuthenticated ? <>
-                    <li className="nav-item nav-item-five">
-                    <a href="#" className="nav-link dropdown-toggle">
-                    Settings
-                      <i className="bx bx-chevron-down"></i>
-                    </a>
-
-                    <ul className="dropdown-menu">
-                      <li className="nav-item">
-                        <Link className="nav-link bg-border-top" to="/user/profile">
-                        UserProfile
-                        </Link>
+                        <ul className="dropdown-menu">
+                          <li className="nav-item">
+                            <Link
+                              className="nav-link bg-border-top"
+                              to="/user/profile"
+                            >
+                              UserProfile
+                            </Link>
+                          </li>
+                          <li className="nav-item">
+                            <Link
+                              className="nav-link bg-border-2"
+                              to="/user/changepass"
+                            >
+                              Change Password
+                            </Link>
+                          </li>
+                        </ul>
                       </li>
-                      <li className="nav-item">
-                        <Link className="nav-link bg-border-2" to="/user/changepass">
-                        Change Password
-                        </Link>
-                      </li>
-                    </ul>
-                  </li>
-                  
-                  
-                  </> : null}
-
-                  {/* {isAuthenticated ? (
-                    <li className="nav-item ">
-                      <Link
-                        className="nav-link bg-border-top"
-                        to="/user/profile"
-                      >
-                        UserProfile
-                      </Link>
-                    </li>
-                  ) : null} */}
-
-
-
-
+                    </>
+                  )}
                 </ul>
 
                 {isAuthenticated ? (
                   <div className="others-option-vg d-flex align-items-center">
-                    {/* <div className="option-item">
-                                <button type="button" className="search-btn" data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@mdo">
-                                    <i className="flaticon-search"></i>
-                                </button>
-                            </div> */}
                     <div className="option-item">
-                      <p className=" navbar-btn" onClick={logout}>
+                      <p className="navbar-btn" onClick={logout}>
                         <i className="bx bx-arrow-back me-3 "></i>Log-Out
                       </p>
                     </div>
@@ -456,7 +229,7 @@ export default function PublicNavbar() {
                   <>
                     <div className="others-option-vg d-flex align-items-center me-3">
                       <Link
-                        className="nav-link bg-border-top  navbar-btn"
+                        className="nav-link bg-border-top navbar-btn"
                         to="/user/registeruser"
                       >
                         Register

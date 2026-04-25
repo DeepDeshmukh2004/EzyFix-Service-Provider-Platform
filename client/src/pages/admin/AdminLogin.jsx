@@ -33,15 +33,17 @@ export default function SignIn() {
     async function chkAdmin(data) {
         try {
             const url = Server_URL+ "admin-login"
+            console.log("🔍 Login URL:", url);
+            console.log("🔍 Login Data:", data);
 
             const res = await axios.post(url,data)
-            console.log(res.data);
+            console.log("✅ Response:", res.data);
             const {error,message} = res.data;
-            console.log(error)
-            console.log(message)
+            console.log("Error:", error)
+            console.log("Message:", message)
     
             if(error){
-                showErrorToast("no such user")        
+                showErrorToast(message || "no such user")        
             }
             else{
                 showSuccessToast(message)
@@ -51,6 +53,7 @@ export default function SignIn() {
                 // <Alert severity="success">{message}</Alert>
             }
         } catch (error) {
+            console.error("❌ Login Error:", error);
             showErrorToast(error.message)
         }
        

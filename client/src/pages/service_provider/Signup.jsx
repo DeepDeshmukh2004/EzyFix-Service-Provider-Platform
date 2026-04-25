@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import axios from "axios";
 import { useState, useEffect, useContext } from "react";
 import { utilityFunctions } from "../../utils/module";
@@ -6,12 +6,17 @@ import { showSuccessToast, showErrorToast } from '../../utils/toasthelper';
 import { Link } from "react-router-dom";
 import { Server_URL } from "../../utils/config";
 import BannerArea from "../commonpages/BannerArea";
+import Select from "react-select";
 
 export default function signup() {
   const [category, setCategory] = useState([]);
   const [subCategory, setSubCategory] = useState([]);
   const [city, setCity] = useState([]);
   const [state, setState] = useState([]);
+  const [selectedState, setSelectedState] = useState(null);
+  const [selectedCity, setSelectedCity] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [selectedSubCategory, setSelectedSubCategory] = useState(null);
   const {
     register,
     handleSubmit,
@@ -19,7 +24,8 @@ export default function signup() {
     reset,
     setFocus,
     setValue,
-    watch
+    watch,
+    control
   } = useForm();
 
   useEffect(() => {
@@ -248,19 +254,42 @@ export default function signup() {
                   {errors.stateId && (
                       <p className="text-danger">This field is required</p>
                     )}
-                  <select
-                    {...register("stateId", { required: true })}
-                      onChange={(e) => readCity(e.target.value)}
-                      className="form-control"
-                      
-                    >
-                      <option value="">Please Select State</option>
-                      {state.map((x) => (
-                        <option key={x._id} value={x._id}>
-                          {x.stateName}
-                        </option>
-                      ))}
-                    </select>
+                  <Controller
+                    name="stateId"
+                    control={control}
+                    rules={{ required: true }}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={state.map((x) => ({
+                          value: x._id,
+                          label: x.stateName,
+                        }))}
+                        value={selectedState}
+                        onChange={(selectedOption) => {
+                          setSelectedState(selectedOption);
+                          setSelectedCity(null);
+                          setValue("stateId", selectedOption ? selectedOption.value : "");
+                          setValue("cityId", "");
+                          if (selectedOption) {
+                            readCity(selectedOption.value);
+                          } else {
+                            setCity([]);
+                          }
+                        }}
+                        placeholder="Please Select State"
+                        isClearable
+                        isSearchable
+                        styles={{
+                          control: (base) => ({
+                            ...base,
+                            minHeight: "50px",
+                            borderColor: errors.stateId ? "#dc3545" : "#ced4da",
+                          }),
+                        }}
+                      />
+                    )}
+                  />
                     
                   </div>
                 </div>
@@ -269,18 +298,36 @@ export default function signup() {
                   {errors.cityId && (
                       <p className="text-danger">This field is required</p>
                     )}
-                  {city && (
-                      <>
-                        <select className="form-control" {...register("cityId", { required: true })}>
-                          <option value="">Please Select City</option>
-                          {city.map((x) => (
-                            <option key={x._id} value={x._id}>
-                              {x.cityName}
-                            </option>
-                          ))}
-                        </select>
-                      </>
-                      )}
+                  <Controller
+                    name="cityId"
+                    control={control}
+                    rules={{ required: true }}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={city.map((x) => ({
+                          value: x._id,
+                          label: x.cityName,
+                        }))}
+                        value={selectedCity}
+                        onChange={(selectedOption) => {
+                          setSelectedCity(selectedOption);
+                          setValue("cityId", selectedOption ? selectedOption.value : "");
+                        }}
+                        placeholder="Please Select City"
+                        isClearable
+                        isSearchable
+                        isDisabled={!selectedState}
+                        styles={{
+                          control: (base) => ({
+                            ...base,
+                            minHeight: "50px",
+                            borderColor: errors.cityId ? "#dc3545" : "#ced4da",
+                          }),
+                        }}
+                      />
+                    )}
+                  />
                    
                   </div>
                 </div>
@@ -290,19 +337,42 @@ export default function signup() {
                   {errors.categoryId && (
                       <p className="text-danger">This field is required</p>
                     )}
-                  <select
-                    {...register("categoryId", { required: true })}
-                      onChange={(e) => ReadSubCategory(e.target.value)}
-                      className="form-control"
-                      
-                    >
-                      <option value="">Please Select Category</option>
-                      {category.map((x) => (
-                        <option key={x._id} value={x._id}>
-                          {x.categoryName}
-                        </option>
-                      ))}
-                    </select>
+                  <Controller
+                    name="categoryId"
+                    control={control}
+                    rules={{ required: true }}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={category.map((x) => ({
+                          value: x._id,
+                          label: x.categoryName,
+                        }))}
+                        value={selectedCategory}
+                        onChange={(selectedOption) => {
+                          setSelectedCategory(selectedOption);
+                          setSelectedSubCategory(null);
+                          setValue("categoryId", selectedOption ? selectedOption.value : "");
+                          setValue("subCategoryId", "");
+                          if (selectedOption) {
+                            ReadSubCategory(selectedOption.value);
+                          } else {
+                            setSubCategory([]);
+                          }
+                        }}
+                        placeholder="Please Select Category"
+                        isClearable
+                        isSearchable
+                        styles={{
+                          control: (base) => ({
+                            ...base,
+                            minHeight: "50px",
+                            borderColor: errors.categoryId ? "#dc3545" : "#ced4da",
+                          }),
+                        }}
+                      />
+                    )}
+                  />
                     
                   </div>
                 </div>
@@ -311,21 +381,39 @@ export default function signup() {
                   {errors.subCategoryId && (
                       <p className="text-danger">This field is required</p>
                     )}
-                  {subCategory && (
-                      <>
-                        <select className="form-control" {...register("subCategoryId", { required: true })}>
-                          <option value="">Please Select SubCategory</option>
-                          {subCategory.map((x) => (
-                            <option key={x._id} value={x._id}>
-                              {x.subCategoryName}
-                            </option>
-                          ))}
-                        </select>
-                      </>
+                  <Controller
+                    name="subCategoryId"
+                    control={control}
+                    rules={{ required: true }}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={subCategory.map((x) => ({
+                          value: x._id,
+                          label: x.subCategoryName,
+                        }))}
+                        value={selectedSubCategory}
+                        onChange={(selectedOption) => {
+                          setSelectedSubCategory(selectedOption);
+                          setValue("subCategoryId", selectedOption ? selectedOption.value : "");
+                        }}
+                        placeholder="Please Select SubCategory"
+                        isClearable
+                        isSearchable
+                        isDisabled={!selectedCategory}
+                        styles={{
+                          control: (base) => ({
+                            ...base,
+                            minHeight: "50px",
+                            borderColor: errors.subCategoryId ? "#dc3545" : "#ced4da",
+                          }),
+                        }}
+                      />
                     )}
-                    
+                  />
                   </div>
                 </div>
+
           {/* Start Time */}
           <div className="col-lg-12">
             <div className="form-group">

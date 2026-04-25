@@ -48,13 +48,13 @@ export default function ContactUs(){
                             <div className="contact-box">
                                 <i className="flaticon-pin"></i>
                                 <h3>Office Address</h3>
-                                <p>28 Benin, South of Niger #, San Francisco, USA</p>
+                                <p>Dehu Phata Alandi, Pune</p>
                             </div>
                             <div className="contact-box">
                                 <i className="flaticon-phone-call"></i>
                                 <h3>Get in Touch</h3>
-                                <span>Telephone:<Link to="/contactus">+1(800)123-4566</Link></span>
-                                <span className="mail">Email:<Link to="/contactus"><span className="__cf_email__" >homeassist@gmail.com</span></Link></span>
+                                <span>Telephone:<Link to="/contactus">+91 8329919671</Link></span>
+                                <span className="mail">Email:<Link to="/contactus"><span className="__cf_email__" >maheshdhote10@gmail.com</span></Link></span>
                             </div>
                         </div>
                     </div>

@@ -11,14 +11,14 @@ const fileUpload = require("express-fileupload")
 
 // const {userAuthMiddleware} = require("./middlewares/authMiddleware");
 
+// For local development, allow both localhost and production
 const corsOptions = {
-  origin: 'https://door-step-service-client.vercel.app',
+  origin: ['http://localhost:5173', 'http://localhost:3000', 'https://door-step-service-client.vercel.app'],
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   credentials: true,
 };
 
 app.use(cors(corsOptions));
-// app.use(cors());
 app.use(fileUpload( {useTempFiles: true,tempFileDir: '/tmp/'}));
 app.use(express.json());
 app.use(express.static("public"));

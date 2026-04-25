@@ -24,7 +24,7 @@ export default function AdminNavbar() {
                 <ul>
                   <li>
                     <i className="flaticon-phone-call"></i>
-                    <a href="tel:+1(514)312-5678">+1 (514) 312-5678</a>
+                    <a href="tel:+1(514)312-5678">+91 8767932449</a>
                   </li>
                   <li>
                     <i className="flaticon-email"></i>
@@ -34,14 +34,14 @@ export default function AdminNavbar() {
                         data-cfemail="19717c757576597b70616c377a7674"
                       >
                         {/* [email&#160;protected] */}
-                        homeassist@gmail.com
+                        deshmukhdeepak005@gmail.com
                       </span>
                     </a>
                   </li>
                   <li>
                     <i className="flaticon-pin"></i>
                     {/* New York, United States, NY, 10005 */}
-                    India, Punjab, Amritsar
+                    Dehu Phata Alandi, Pune
                   </li>
                 </ul>
               </div>
